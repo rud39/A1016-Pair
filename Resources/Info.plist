@@ -3,14 +3,14 @@
 <plist version="1.0"><dict>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleLocalizations</key><array><string>en</string><string>ru</string></array>
-<key>CFBundleName</key><string>A1016 Pair</string>
-<key>CFBundleDisplayName</key><string>A1016 Pair</string>
-<key>CFBundleIdentifier</key><string>io.github.a1016-pair</string>
-<key>CFBundleExecutable</key><string>A1016Pair</string>
+<key>CFBundleName</key><string>Bluetooth Keyboard A1016</string>
+<key>CFBundleDisplayName</key><string>Bluetooth Keyboard A1016</string>
+<key>CFBundleIdentifier</key><string>io.github.rud39.bluetooth-keyboard-a1016</string>
+<key>CFBundleExecutable</key><string>BluetoothKeyboardA1016</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.0.0</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0.1</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 <key>NSHighResolutionCapable</key><true/>

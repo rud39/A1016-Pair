@@ -1,6 +1,6 @@
 <p align="center"><img src="icon/icon.png" width="160" alt=""></p>
 
-<h1 align="center">A1016 Pair</h1>
+<h1 align="center">Bluetooth Keyboard A1016</h1>
 
 Небольшое приложение, которое подключает белую **Apple Wireless Keyboard A1016** (2003) к macOS 26 Tahoe. Обычные настройки Bluetooth такую клавиатуру находят, но не подключают.
 

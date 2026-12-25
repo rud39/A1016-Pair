@@ -1,6 +1,6 @@
 <p align="center"><img src="icon/icon.png" width="160" alt=""></p>
 
-<h1 align="center">A1016 Pair</h1>
+<h1 align="center">Bluetooth Keyboard A1016</h1>
 
 A small Mac app that pairs the white **Apple Wireless Keyboard A1016** (2003) with macOS 26 Tahoe, where Bluetooth settings find the keyboard but never connect it.
 
@@ -59,7 +59,7 @@ The app isn't notarized by Apple, so macOS blocks the first launch. Open **Syste
 ./build.sh
 ```
 
-This needs the Xcode Command Line Tools and creates `build/A1016 Pair.app`.
+This needs the Xcode Command Line Tools and creates `build/Bluetooth Keyboard A1016.app`.
 
 ## Credits
 

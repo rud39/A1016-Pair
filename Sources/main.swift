@@ -51,7 +51,7 @@ MainActor.assumeIsolated {
 
     let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 540, height: 374),
                           styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
-    window.title = "A1016 Pair"
+    window.title = "Bluetooth Keyboard A1016"
     window.isReleasedWhenClosed = false
     window.level = .floating
     let pairer = Pairer()
