@@ -1,6 +1,6 @@
-<img src="icon/icon.png" width="128" align="right" alt="">
+<p align="center"><img src="icon/icon.png" width="160" alt=""></p>
 
-# A1016 Pair
+<h1 align="center">A1016 Pair</h1>
 
 A small Mac app that pairs the white **Apple Wireless Keyboard A1016** (2003) with macOS 26 Tahoe, where Bluetooth settings find the keyboard but never connect it.
 
