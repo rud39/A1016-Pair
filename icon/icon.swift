@@ -83,8 +83,8 @@ func engrave(_ p: CGPath, _ y0: CGFloat, _ y1: CGFloat, _ d: CGFloat) {
 engrave(cmd(P(376, 364), 38, 45, 29).normalized(using: .winding), 220, 507, 5)
 
 // model number, left edge aligned with the command sign, scaled to a fixed width
-func text(_ t: String, _ left: CGFloat, _ base: CGFloat, _ width: CGFloat) -> CGPath {
-    let f0 = NSFont.systemFont(ofSize: 100, weight: .semibold)
+func text(_ t: String, _ left: CGFloat, _ base: CGFloat, _ width: CGFloat, _ weight: NSFont.Weight = .semibold) -> CGPath {
+    let f0 = NSFont.systemFont(ofSize: 100, weight: weight)
     let f = f0.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: 100) } ?? f0
     let l = CTLineCreateWithAttributedString(NSAttributedString(string: t, attributes: [.font: f, .kern: 2]))
     let p = CGMutablePath()
@@ -97,7 +97,7 @@ func text(_ t: String, _ left: CGFloat, _ base: CGFloat, _ width: CGFloat) -> CG
 }
 engrave(text("A1016", 234, 736, 272), 660, 740, 4)
 
-// 5. blue glass badge with radio waves
+// 5. blue glass badge with the letters BT
 let br = R(540, 418, 868, 916)
 let ir = br.insetBy(dx: 5, dy: 5)
 let pill = sq(ir, 159, 2.15)
@@ -106,13 +106,7 @@ grad(pill, [(0, C(0x0B45C0)), (0.4, C(0x1D6FE0)), (1, C(0x45A8F8))], P(0, ir.min
 radial(pill, [(0, C(0x86D3FF, 0.85)), (1, C(0x3C9BF5, 0))], P(ir.midX, ir.maxY - 30), 190, 1, 0.75)
 inner(pill, 0, 6, 16, C(0x001E70, 0.75)); inner(pill, 0, -3, 6, C(0xBDE6FF, 0.7))
 let m = P(ir.midX, ir.midY), h: CGFloat = 118
-let waves = CGMutablePath()
-for (r, span) in [(62, 46), (114, 48)] as [(CGFloat, CGFloat)] { for side in [0, 180] as [CGFloat] {
-    let a = CGMutablePath(); a.addLines(between: (0...40).map { i in
-        let t = (side - span + 2*span*CGFloat(i)/40) * .pi/180; return P(m.x + r*cos(t), m.y + r*sin(t)) })
-    waves.addPath(a.copy(strokingWithWidth: 29, lineCap: .round, lineJoin: .round, miterLimit: 4)) } }
-waves.addEllipse(in: CGRect(x: m.x-26, y: m.y-26, width: 52, height: 52))
-let rune = waves
+let rune = text("BT", m.x - 104, m.y + 74, 208, .bold)
 g.saveGState(); g.setShadow(offset: CGSize(width: 0, height: -7), blur: 9, color: C(0x00184F, 0.7)); g.setFillColor(C(0xFFFFFF)); g.addPath(rune); g.fillPath(using: .winding); g.restoreGState()
 g.saveGState(); g.addPath(rune); g.clip(using: .winding)
 g.drawLinearGradient(CGGradient(colorsSpace: cs, colors: [C(0xFFFFFF), C(0xDCE7F3)] as CFArray, locations: [0.4, 1])!, start: P(0, m.y-h), end: P(0, m.y+h), options: [.drawsAfterEndLocation]); g.restoreGState()
